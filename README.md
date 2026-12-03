@@ -1,4 +1,4 @@
-Mijn werkwijze gaat als volgt zijn.
+dit is mijn nu
 
 Ik ga een 
 Index.html
