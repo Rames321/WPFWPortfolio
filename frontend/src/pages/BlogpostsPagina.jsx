@@ -24,7 +24,7 @@ function BlogpostsPagina() {
   }, [])
 
   return (
-    <main>
+    <>
       <h1>Blog</h1>
       {status === 'laden' && <Melding tekst="Blogposts laden..." />}
       {status === 'fout' && <Melding soort="fout" tekst="De blogposts konden niet geladen worden. Draait de API?" />}
@@ -32,7 +32,7 @@ function BlogpostsPagina() {
       {status === 'klaar' && blogposts.map((blogpost) => (
         <BlogpostKaart key={blogpost.id} blogpost={blogpost} />
       ))}
-    </main>
+    </>
   )
 }
 

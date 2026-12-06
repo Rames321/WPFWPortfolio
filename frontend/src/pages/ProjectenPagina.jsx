@@ -24,7 +24,7 @@ function ProjectenPagina() {
   }, [])
 
   return (
-    <main>
+    <>
       <h1>Projecten</h1>
       {status === 'laden' && <Melding tekst="Projecten laden..." />}
       {status === 'fout' && <Melding soort="fout" tekst="De projecten konden niet geladen worden. Draait de API?" />}
@@ -32,7 +32,7 @@ function ProjectenPagina() {
       {status === 'klaar' && projecten.map((project) => (
         <ProjectKaart key={project.id} project={project} />
       ))}
-    </main>
+    </>
   )
 }
 

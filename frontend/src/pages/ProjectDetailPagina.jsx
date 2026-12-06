@@ -27,7 +27,7 @@ function ProjectDetailPagina() {
   const project = resultaat.project
 
   return (
-    <main>
+    <>
       <p><Link to="/projecten">← Terug naar projecten</Link></p>
       {status === 'laden' && <Melding tekst="Project laden..." />}
       {status === 'fout' && <Melding soort="fout" tekst="Het project kon niet geladen worden. Draait de API?" />}
@@ -40,7 +40,7 @@ function ProjectDetailPagina() {
           <p><a href={project.gitHubUrl}>Broncode op GitHub</a></p>
         </article>
       )}
-    </main>
+    </>
   )
 }
 

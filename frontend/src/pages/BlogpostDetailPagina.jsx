@@ -27,7 +27,7 @@ function BlogpostDetailPagina() {
   const blogpost = resultaat.blogpost
 
   return (
-    <main>
+    <>
       <p><Link to="/blog">← Terug naar blog</Link></p>
       {status === 'laden' && <Melding tekst="Blogpost laden..." />}
       {status === 'fout' && <Melding soort="fout" tekst="De blogpost kon niet geladen worden. Draait de API?" />}
@@ -39,7 +39,7 @@ function BlogpostDetailPagina() {
           <p className="inhoud">{blogpost.inhoud}</p>
         </article>
       )}
-    </main>
+    </>
   )
 }
 
