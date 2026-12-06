@@ -1,5 +1,6 @@
 using Api.Dtos;
 using Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers;
@@ -42,6 +43,25 @@ public class AuthController : ControllerBase
         }
 
         var gebruiker = await _service.GetByEmailAsync(dto.Email);
+        return Ok(gebruiker);
+    }
+
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout()
+    {
+        await _service.LogoutAsync();
+        return NoContent();
+    }
+
+    [HttpGet("me")]
+    [Authorize]
+    public async Task<ActionResult<UserResponseDto>> Me()
+    {
+        var gebruiker = await _service.GetHuidigeGebruikerAsync(User);
+        if (gebruiker == null)
+        {
+            return Unauthorized();
+        }
         return Ok(gebruiker);
     }
 }

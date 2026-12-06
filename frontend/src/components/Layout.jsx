@@ -1,6 +1,17 @@
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router'
+import { logout } from '../api/auth.js'
+import { useGebruiker } from '../context/GebruikerContext.js'
 
 function Layout() {
+  const { gebruiker, setGebruiker, laden } = useGebruiker()
+  const navigate = useNavigate()
+
+  async function uitloggen() {
+    await logout()
+    setGebruiker(null)
+    navigate('/projecten')
+  }
+
   return (
     <>
       <a className="skiplink" href="#inhoud">Naar de inhoud</a>
@@ -10,8 +21,20 @@ function Layout() {
           <ul>
             <li><NavLink to="/projecten">Projecten</NavLink></li>
             <li><NavLink to="/blog">Blog</NavLink></li>
+            {!laden && !gebruiker && (
+              <>
+                <li><NavLink to="/inloggen">Inloggen</NavLink></li>
+                <li><NavLink to="/registreren">Registreren</NavLink></li>
+              </>
+            )}
+            {!laden && gebruiker && (
+              <li><button type="button" className="link-knop" onClick={uitloggen}>Uitloggen</button></li>
+            )}
           </ul>
         </nav>
+        {!laden && gebruiker && (
+          <p className="ingelogd meta">Ingelogd als {gebruiker.email} ({gebruiker.rollen.join(', ')})</p>
+        )}
       </header>
       <main id="inhoud" tabIndex="-1">
         <Outlet />

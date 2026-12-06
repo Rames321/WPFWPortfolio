@@ -1,5 +1,6 @@
 using Api.Dtos;
 using Api.Models;
+using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 
 namespace Api.Services;
@@ -46,6 +47,22 @@ public class AuthService
             lockoutOnFailure: false);
 
         return result.Succeeded;
+    }
+
+    public async Task LogoutAsync()
+    {
+        await _signInManager.SignOutAsync();
+    }
+
+    public async Task<UserResponseDto?> GetHuidigeGebruikerAsync(ClaimsPrincipal principal)
+    {
+        var user = await _userManager.GetUserAsync(principal);
+        if (user == null)
+        {
+            return null;
+        }
+
+        return await GetByEmailAsync(user.Email ?? "");
     }
 
     public async Task<UserResponseDto?> GetByEmailAsync(string email)

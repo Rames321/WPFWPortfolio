@@ -145,3 +145,67 @@ a {
 .inhoud {
   white-space: pre-line;
 }
+
+.ingelogd {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.formulier {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  max-width: 24rem;
+}
+
+.formulier label {
+  font-weight: 600;
+  margin-top: var(--space-s);
+}
+
+.formulier input,
+.formulier textarea {
+  padding: var(--space-s);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background-color: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.formulier .meta {
+  margin: 0;
+}
+
+button {
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background-color: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.formulier button {
+  align-self: flex-start;
+  margin-top: var(--space-m);
+}
+
+.link-knop {
+  padding: var(--space-s) 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-weight: normal;
+}
+
+.link-knop:hover {
+  color: var(--ink);
+}
