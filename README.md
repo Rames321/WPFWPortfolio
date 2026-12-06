@@ -210,3 +210,70 @@ de echte beveiliging is [Authorize(Policy = KanBewerken)] in de API (401 = niet 
 dotnet test backend/Portfolio.slnx  (58 tests, ook voor /me en /logout)
 cd frontend && npm run build
 cd frontend && npm run lint
+
+-------------
+
+Opdracht 6
+
+- Wat:
+Mijn portfolio draait in Docker-containers en staat online op Azure.
+Live: https://ca-portfolio-web.mangowave-b4b5df71.polandcentral.azurecontainerapps.io
+
+- Onderdelen:
+ web: Nginx serveert de React-build (dist) en stuurt /api door naar de API (frontend/Dockerfile + nginx.conf.template)
+ api: ASP.NET Core API, bouwen met de SDK-image en draaien met de kleinere runtime-image (backend/Api/Dockerfile)
+ db: PostgreSQL (lokaal een container, op Azure Azure Database for PostgreSQL)
+ Nginx heeft try_files ... /index.html, daardoor werkt verversen op bv. /projecten/5 ook.
+
+- Waarom PostgreSQL en geen SQL Server meer:
+Mijn Azure for Students-abonnement mag alleen in 5 regio's iets aanmaken en in geen daarvan kon de gratis Azure SQL Database.
+PostgreSQL Flexible Server B1ms is 12 maanden gratis voor studenten. Met EF Core hoefde ik alleen de provider (Npgsql) te wisselen en de migratie opnieuw te maken.
+
+- Configuratie invullen:
+Kopieer .env.example naar .env en vul een eigen wachtwoord in. .env staat in .gitignore en gaat nooit naar GitHub.
+De API leest de connectionstring uit ConnectionStrings:Default (lokaal user-secrets, in Docker/Azure een omgevingsvariabele ConnectionStrings__Default).
+
+- Lokaal starten met Docker Compose:
+docker compose up -d --build
+Open http://localhost:8080
+De database staat op localhost:5433 (5432 is bij mij al bezet) en bewaart data in het volume pgdata.
+
+- Migraties:
+Lokaal (user-secrets wijst naar localhost:5433):
+cd backend/Api
+dotnet ef database update
+Azure:
+dotnet ef database update --connection "Host=pg-portfolio-rames.postgres.database.azure.com;Database=PortfolioDb;Username=portfolioadmin;Password=WACHTWOORD;Ssl Mode=Require"
+(je IP moet in de firewall van de Postgres-server staan)
+
+- Testrollen (in DBeaver, let op de aanhalingstekens bij PostgreSQL):
+SELECT "Id", "Email" FROM "AspNetUsers";
+INSERT INTO "AspNetUserRoles" ("UserId", "RoleId") VALUES ('ID_VAN_DE_GEBRUIKER', '3');
+('2' = Editor, '3' = Admin). Daarna opnieuw inloggen.
+
+- Opnieuw publiceren:
+Gewoon pushen naar main. GitHub Actions (.github/workflows/ci-cd.yml) doet dan:
+ verify: dotnet test (tegen een PostgreSQL-servicecontainer) en npm run build
+ publish: images bouwen en naar GitHub Container Registry (ghcr.io) pushen
+ deploy: Azure Container Apps bijwerken naar de nieuwe image
+Faalt verify, dan worden publish en deploy overgeslagen.
+GitHub logt in bij Azure met OIDC (managed identity), dus er staat geen Azure-wachtwoord in GitHub.
+
+- Azure (resource group rg-portfolio):
+ cae-portfolio: Container Apps-omgeving
+ ca-portfolio-web: publieke website (Nginx)
+ ca-portfolio-api: de API, connectionstring staat als secret in de Container App.
+   Heeft een eigen https-adres, want de gratis "express"-omgeving heeft geen intern netwerk tussen apps. Nginx stuurt /api daarheen (omgevingsvariabele API_URL).
+ pg-portfolio-rames: PostgreSQL B1ms, 32 GB
+ id-github-portfolio: identity waarmee GitHub Actions mag deployen
+Images staan op ghcr.io in plaats van Azure Container Registry, omdat ACR geld kost en ghcr gratis is.
+De apps schalen naar 0 als niemand de site gebruikt, daardoor is de eerste keer laden even traag.
+
+- Beveiliging:
+Login-cookie en antiforgery-cookie zijn HttpOnly, SameSite=Strict en op HTTPS ook Secure.
+Elke POST/PUT/DELETE heeft een CSRF-token nodig: React haalt die op via GET /api/auth/csrf en stuurt hem mee in de header X-XSRF-TOKEN. Zonder token geeft de API 400.
+Geen wachtwoorden in de repo: alleen in .env (lokaal), user-secrets en Azure-secrets.
+
+- Testen:
+dotnet test backend/Portfolio.slnx  (60 tests, nu ook voor CSRF)
+cd frontend && npm run build

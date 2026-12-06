@@ -40,7 +40,7 @@ function Layout() {
         <Outlet />
       </main>
       <footer>
-        <p>© 2026 Rames Saljuqi</p>
+        <p>© 2026 Rames Saljuqi · Gehost op Azure</p>
       </footer>
     </>
   )
