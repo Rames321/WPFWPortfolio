@@ -19,6 +19,14 @@ public class PortfolioDbContext : IdentityDbContext<User>
     {
         base.OnModelCreating(modelBuilder);
 
+        modelBuilder.Entity<Project>()
+            .Property(p => p.Datum)
+            .HasColumnType("timestamp without time zone");
+
+        modelBuilder.Entity<Blogpost>()
+            .Property(b => b.Publicatiedatum)
+            .HasColumnType("timestamp without time zone");
+
         modelBuilder.Entity<IdentityRole>().HasData(
             new IdentityRole
             {

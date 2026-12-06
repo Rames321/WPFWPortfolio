@@ -4,10 +4,11 @@ using Api.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.Data.SqlClient;
+using Microsoft.AspNetCore.Mvc.Testing.Handlers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
 
 namespace Api.Tests.Setup;
 
@@ -24,9 +25,9 @@ public class PortfolioApiFactory : WebApplicationFactory<Program>, IAsyncLifetim
     {
         builder.ConfigureAppConfiguration((_, config) =>
         {
-            var connection = new SqlConnectionStringBuilder(config.Build().GetConnectionString("Default"))
+            var connection = new NpgsqlConnectionStringBuilder(config.Build().GetConnectionString("Default"))
             {
-                InitialCatalog = TestDatabase
+                Database = TestDatabase
             };
 
             config.AddInMemoryCollection(new Dictionary<string, string?>
@@ -99,6 +100,11 @@ public class PortfolioApiFactory : WebApplicationFactory<Program>, IAsyncLifetim
     }
 
     public HttpClient MaakClient()
+    {
+        return CreateDefaultClient(new CsrfHandler(), new CookieContainerHandler());
+    }
+
+    public HttpClient MaakClientZonderCsrf()
     {
         return CreateClient(new WebApplicationFactoryClientOptions
         {

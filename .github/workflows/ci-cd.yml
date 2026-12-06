@@ -1,0 +1,91 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+  packages: write
+
+env:
+  RESOURCE_GROUP: rg-portfolio
+  REGISTRY: ghcr.io/rames321
+  API_APP: ca-portfolio-api
+  WEB_APP: ca-portfolio-web
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_PASSWORD: citest
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ConnectionStrings__Default: "Host=localhost;Port=5432;Database=PortfolioDb;Username=postgres;Password=citest"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: dotnet test
+        run: dotnet test backend/Portfolio.slnx
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: npm run build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+  publish:
+    needs: verify
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Images bouwen en pushen
+        run: |
+          docker build -t $REGISTRY/portfolio-api:${{ github.sha }} ./backend/Api
+          docker build -t $REGISTRY/portfolio-web:${{ github.sha }} ./frontend
+          docker push $REGISTRY/portfolio-api:${{ github.sha }}
+          docker push $REGISTRY/portfolio-web:${{ github.sha }}
+
+  deploy:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Container Apps bijwerken
+        run: |
+          az extension add --name containerapp --upgrade
+          az containerapp update -n $API_APP -g $RESOURCE_GROUP --image $REGISTRY/portfolio-api:${{ github.sha }}
+          az containerapp update -n $WEB_APP -g $RESOURCE_GROUP --image $REGISTRY/portfolio-web:${{ github.sha }}

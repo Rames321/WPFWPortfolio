@@ -1,5 +1,6 @@
 using Api.Dtos;
 using Api.Services;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,10 +11,19 @@ namespace Api.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly AuthService _service;
+    private readonly IAntiforgery _antiforgery;
 
-    public AuthController(AuthService service)
+    public AuthController(AuthService service, IAntiforgery antiforgery)
     {
         _service = service;
+        _antiforgery = antiforgery;
+    }
+
+    [HttpGet("csrf")]
+    public ActionResult<CsrfTokenDto> Csrf()
+    {
+        var tokens = _antiforgery.GetAndStoreTokens(HttpContext);
+        return Ok(new CsrfTokenDto { Token = tokens.RequestToken ?? "" });
     }
 
     [HttpPost("register")]

@@ -6,11 +6,28 @@ export class ApiError extends Error {
   }
 }
 
+async function haalCsrfToken() {
+  const response = await fetch('/api/auth/csrf', { credentials: 'include' })
+  const data = await response.json()
+  return data.token
+}
+
 export async function request(url, options = {}) {
+  const method = options.method ?? 'GET'
+  const headers = {}
+
+  if (options.body) {
+    headers['Content-Type'] = 'application/json'
+  }
+
+  if (method !== 'GET') {
+    headers['X-XSRF-TOKEN'] = await haalCsrfToken()
+  }
+
   const response = await fetch(url, {
-    method: options.method ?? 'GET',
+    method,
     body: options.body ? JSON.stringify(options.body) : undefined,
-    headers: options.body ? { 'Content-Type': 'application/json' } : undefined,
+    headers,
     credentials: 'include',
     signal: options.signal,
   })
