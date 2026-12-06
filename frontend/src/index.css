@@ -68,3 +68,7 @@ a {
 .melding-fout {
   color: var(--error);
 }
+
+.inhoud {
+  white-space: pre-line;
+}
