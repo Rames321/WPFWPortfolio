@@ -209,3 +209,47 @@ button:disabled {
 .link-knop:hover {
   color: var(--ink);
 }
+
+.formulier input[aria-invalid="true"],
+.formulier textarea[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.veld-fout {
+  margin: 0;
+  color: var(--error);
+  font-size: 0.9rem;
+}
+
+.acties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  margin-top: var(--space-l);
+}
+
+.knop {
+  display: inline-block;
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.knop:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+.knop-gevaar {
+  border-color: var(--error);
+  background-color: transparent;
+  color: var(--error);
+}
+
+.knop-gevaar:hover {
+  background-color: var(--error);
+  color: var(--bg);
+}

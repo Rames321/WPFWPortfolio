@@ -14,7 +14,7 @@ function Layout() {
 
   return (
     <>
-      <a className="skiplink" href="#inhoud">Naar de inhoud</a>
+      <a className="skiplink" href="#hoofdinhoud">Naar de inhoud</a>
       <header>
         <p className="site-naam"><Link to="/">Rames Saljuqi</Link></p>
         <nav aria-label="Hoofdmenu">
@@ -36,7 +36,7 @@ function Layout() {
           <p className="ingelogd meta">Ingelogd als {gebruiker.email} ({gebruiker.rollen.join(', ')})</p>
         )}
       </header>
-      <main id="inhoud" tabIndex="-1">
+      <main id="hoofdinhoud" tabIndex="-1">
         <Outlet />
       </main>
       <footer>

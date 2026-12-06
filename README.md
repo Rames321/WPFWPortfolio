@@ -136,3 +136,77 @@ dotnet test Portfolio.slnx --collect:"XPlat Code Coverage" --results-directory /
 reportgenerator -reports:"/tmp/portfolio-coverage/*/coverage.cobertura.xml" -targetdir:/tmp/portfolio-coverage/report -reporttypes:Html
 
 open /tmp/portfolio-coverage/report/index.html
+
+-------------
+
+Opdracht 5
+
+- Wat:
+Een React-frontend (Vite, JavaScript) in de map frontend/ die mijn eigen API gebruikt.
+Projecten en blogposts komen uit SQL Server via de API, niet meer uit projectendata.js.
+Extra library: alleen react-router.
+
+- Mappen in frontend/src:
+ /api: alle fetch-aanroepen (request.js, projects.js, blogposts.js, auth.js). Componenten doen zelf geen fetch.
+ /components: herbruikbare stukken (Layout, kaarten, formulieren, Veld, Melding, ApiFoutMelding, AlleenBewerkers)
+ /pages: één component per route
+ /context: GebruikerContext, hier staat wie er ingelogd is en met welke rol
+
+- Hoe starten (2 terminals):
+Stap 1: Docker SQL server starten (container portfolio-sql).
+
+Stap 2 (terminal 1, de API):
+cd backend/Api
+dotnet ef database update
+dotnet run
+De API draait dan op http://localhost:5064 (Swagger op /swagger).
+
+Stap 3 (terminal 2, React):
+cd frontend
+npm install
+npm run dev
+Open http://localhost:5173
+
+- Routes in React:
+/projecten, /projecten/:id, /projecten/nieuw, /projecten/:id/bewerken
+/blog, /blog/:id, /blog/nieuw, /blog/:id/bewerken
+/inloggen, /registreren
+alles wat niet bestaat -> pagina niet gevonden
+
+- Nieuwe routes in de API voor opdracht 5:
+GET /api/auth/me      -> wie is er ingelogd + rollen (401 als niemand)
+POST /api/auth/logout -> uitloggen (204)
+Hiermee weet React na verversen (F5) nog steeds wie er ingelogd is.
+
+- Testrollen:
+Gast: alles bekijken, niks wijzigen. Elk nieuw account is Gast.
+Editor en Admin: ook toevoegen, wijzigen en verwijderen.
+Editor/Admin maken gaat met de SQL hierboven bij opdracht 4. Daarna opnieuw inloggen.
+
+- Hoe werkt de proxy:
+In frontend/vite.config.js staat dat alles wat met /api begint door Vite wordt doorgestuurd naar http://localhost:5064.
+React doet dus fetch('/api/projects') en de browser denkt dat alles van localhost:5173 komt.
+Daardoor heb ik geen CORS nodig en wordt de login-cookie gewoon meegestuurd (credentials: 'include').
+De proxy werkt alleen bij npm run dev, niet in productie.
+
+- Login en cookies:
+Inloggen geeft een HttpOnly-cookie van ASP.NET Identity. JavaScript kan die niet lezen.
+Ik sla niks op in localStorage, geen wachtwoord en geen token.
+De knoppen voor toevoegen/wijzigen/verwijderen verbergen is alleen voor de gebruiker,
+de echte beveiliging is [Authorize(Policy = KanBewerken)] in de API (401 = niet ingelogd, 403 = verkeerde rol).
+
+- Waar je op moet letten bij deployment (cookies en CSRF):
+1. Zet frontend en API het liefst op hetzelfde domein (bv. de API onder /api via een reverse proxy, net als de Vite-proxy nu).
+   Dan blijft de cookie "same-site" en heb je geen CORS nodig.
+2. Draait de frontend op een ander domein, dan moet de API CORS toestaan voor alleen dat domein met AllowCredentials,
+   en moet de cookie SameSite=None en Secure krijgen. Dan wordt CSRF wel een risico.
+3. Altijd HTTPS gebruiken en de cookie op Secure zetten, anders kan iemand de cookie onderscheppen.
+4. CSRF: omdat inloggen met een cookie werkt, stuurt de browser die cookie automatisch mee, ook als een andere site een verzoek doet.
+   Nu beschermt SameSite=Lax (standaard) tegen POST/PUT/DELETE vanaf andere sites. Bij SameSite=None moet je
+   antiforgery-tokens van ASP.NET Core toevoegen. Daarnaast verandert GET bij mij nooit data, dat helpt ook.
+5. Geen geheimen in de frontend: de connection string staat in user-secrets en hoort in productie in omgevingsvariabelen.
+
+- Testen:
+dotnet test backend/Portfolio.slnx  (58 tests, ook voor /me en /logout)
+cd frontend && npm run build
+cd frontend && npm run lint
