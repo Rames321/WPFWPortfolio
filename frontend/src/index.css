@@ -45,3 +45,26 @@ a {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+.meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.kaart {
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-m) 0;
+}
+
+.kaart h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.melding {
+  color: var(--muted);
+}
+
+.melding-fout {
+  color: var(--error);
+}
