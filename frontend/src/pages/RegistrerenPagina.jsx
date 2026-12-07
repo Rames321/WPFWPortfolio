@@ -46,15 +46,19 @@ function RegistrerenPagina() {
       <h1>Registreren</h1>
       <p>Een nieuw account krijgt de rol Gast: je kunt alles bekijken maar niets wijzigen.</p>
       <form className="formulier" onSubmit={verstuur}>
-        <label htmlFor="email">E-mailadres</label>
-        <input id="email" type="email" autoComplete="email" required
-          value={email} onChange={(event) => setEmail(event.target.value)} />
+        <div className="veld">
+          <label htmlFor="email">E-mailadres</label>
+          <input id="email" type="email" autoComplete="email" required
+            value={email} onChange={(event) => setEmail(event.target.value)} />
+        </div>
 
-        <label htmlFor="password">Wachtwoord</label>
-        <input id="password" type="password" autoComplete="new-password" required minLength="6"
-          aria-describedby="password-uitleg"
-          value={password} onChange={(event) => setPassword(event.target.value)} />
-        <p id="password-uitleg" className="meta">Minimaal 6 tekens.</p>
+        <div className="veld">
+          <label htmlFor="password">Wachtwoord</label>
+          <p id="password-uitleg" className="hint">Minimaal 6 tekens.</p>
+          <input id="password" type="password" autoComplete="new-password" required minLength="6"
+            aria-describedby="password-uitleg"
+            value={password} onChange={(event) => setPassword(event.target.value)} />
+        </div>
 
         <FoutenLijst fouten={fouten} />
 

@@ -2,12 +2,17 @@ import { Link } from 'react-router'
 
 function ProjectKaart({ project }) {
   return (
-    <article className="kaart">
-      <h2>
-        <Link to={`/projecten/${project.id}`}>{project.titel}</Link>
-      </h2>
-      <p className="meta">{project.categorie} · {new Date(project.datum).toLocaleDateString('nl-NL')}</p>
+    <article>
+      <h3>{project.titel}</h3>
+      <p className="meta">{new Date(project.datum).toLocaleDateString('nl-NL', { month: 'long', year: 'numeric' })}</p>
       <p>{project.beschrijving}</p>
+      <ul className="tech">
+        <li>{project.categorie}</li>
+      </ul>
+      <p className="links">
+        <Link to={`/projecten/${project.id}`} aria-label={`Details van ${project.titel}`}>Details</Link>
+        <a href={project.gitHubUrl}>Broncode op GitHub</a>
+      </p>
     </article>
   )
 }

@@ -9,10 +9,12 @@
   --error: #ff8a80;
 
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
 
   --space-s: 0.5rem;
   --space-m: 1rem;
   --space-l: 2rem;
+  --space-xl: 3rem;
 
   --max-width: 44rem;
 }
@@ -31,6 +33,58 @@ body {
   line-height: 1.6;
 }
 
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.25rem;
+  margin-block: 0 var(--space-m);
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-block: 0 var(--space-m);
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-block: 0 var(--space-s);
+}
+
+.intro {
+  font-size: 1.15rem;
+}
+
+.meta,
+.tech {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 header,
 main,
 footer {
@@ -47,10 +101,6 @@ header {
   gap: var(--space-s) var(--space-l);
   padding-block: var(--space-m);
   border-bottom: 1px solid var(--line);
-}
-
-main {
-  padding-block: var(--space-l);
 }
 
 .site-naam {
@@ -90,7 +140,208 @@ nav a[aria-current="page"] {
   text-underline-offset: 0.4em;
 }
 
+section {
+  margin-block: var(--space-xl);
+}
+
+.over-mij ul,
+.skills ul {
+  padding-inline-start: 1.25rem;
+}
+
+.skills h3 {
+  margin-block-start: var(--space-m);
+}
+
+article {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: var(--space-m);
+  margin-block-end: var(--space-m);
+}
+
+article > :last-child {
+  margin-block-end: 0;
+}
+
+article .meta {
+  margin-block: 0 var(--space-s);
+}
+
+.tech {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-m);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.filters button {
+  padding: 0.25rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filters button:hover {
+  color: var(--ink);
+}
+
+.filters button[aria-pressed="true"] {
+  color: var(--bg);
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.filters button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h3 button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-m);
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+h3 button::after {
+  content: '';
+  flex-shrink: 0;
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+
+h3 button[aria-expanded="true"]::after {
+  transform: rotate(-135deg);
+}
+
+h3 button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.veld {
+  margin-block-end: var(--space-m);
+}
+
+label {
+  display: block;
+  margin-block-end: 0.25rem;
+  font-weight: 700;
+}
+
+.hint {
+  margin-block: 0 var(--space-s);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: var(--space-s);
+  font: inherit;
+  color: var(--ink);
+  background-color: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.fout {
+  margin-block: 0.25rem 0;
+  color: var(--error);
+}
+
+.fout ul {
+  margin-block: 0.25rem 0;
+}
+
+button[type="submit"] {
+  padding: var(--space-s) var(--space-l);
+  font: inherit;
+  font-weight: 700;
+  color: var(--bg);
+  background-color: var(--accent);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button[type="submit"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.github-lijst {
+  list-style: none;
+  padding: 0;
+}
+
+.github-lijst li {
+  padding-block: var(--space-s);
+  border-bottom: 1px solid var(--line);
+}
+
+.github-lijst .meta {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+article img {
+  margin-block: var(--space-m);
+  border: 1px solid var(--line);
+}
+
+.avatar {
+  width: 8rem;
+  margin-block-end: var(--space-m);
+}
+
 footer {
+  margin-block-start: var(--space-xl);
   padding-block: var(--space-l);
   border-top: 1px solid var(--line);
   color: var(--muted);
@@ -110,28 +361,32 @@ footer {
   top: var(--space-m);
 }
 
-a {
-  color: var(--accent);
+main > :first-child:not(section) {
+  margin-block-start: var(--space-xl);
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.meta {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.kaart {
-  border-bottom: 1px solid var(--line);
-  padding: var(--space-m) 0;
-}
-
-.kaart h2 {
+.ingelogd {
+  flex-basis: 100%;
   margin: 0;
-  font-size: 1.25rem;
+}
+
+.link-knop {
+  padding-block: var(--space-s);
+  padding-inline: 0;
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.link-knop:hover {
+  color: var(--ink);
+}
+
+.link-knop:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .melding {
@@ -146,46 +401,8 @@ a {
   white-space: pre-line;
 }
 
-.ingelogd {
-  flex-basis: 100%;
-  margin: 0;
-}
-
 .formulier {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
-  max-width: 24rem;
-}
-
-.formulier label {
-  font-weight: 600;
-  margin-top: var(--space-s);
-}
-
-.formulier input,
-.formulier textarea {
-  padding: var(--space-s);
-  border: 1px solid var(--muted);
-  border-radius: 4px;
-  background-color: transparent;
-  color: var(--ink);
-  font: inherit;
-}
-
-.formulier .meta {
-  margin: 0;
-}
-
-button {
-  padding: var(--space-s) var(--space-m);
-  border: 1px solid var(--accent);
-  border-radius: 4px;
-  background-color: var(--accent);
-  color: var(--bg);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+  max-width: 32rem;
 }
 
 button:disabled {
@@ -193,63 +410,102 @@ button:disabled {
   cursor: wait;
 }
 
-.formulier button {
-  align-self: flex-start;
-  margin-top: var(--space-m);
-}
-
-.link-knop {
-  padding: var(--space-s) 0;
-  border: none;
-  background: none;
-  color: var(--muted);
-  font-weight: normal;
-}
-
-.link-knop:hover {
-  color: var(--ink);
-}
-
-.formulier input[aria-invalid="true"],
-.formulier textarea[aria-invalid="true"] {
-  border-color: var(--error);
-}
-
-.veld-fout {
-  margin: 0;
-  color: var(--error);
-  font-size: 0.9rem;
-}
-
 .acties {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-m);
-  margin-top: var(--space-l);
+  margin-block: var(--space-m) 0;
 }
 
-.knop {
+.knop,
+.knop-gevaar {
   display: inline-block;
   padding: var(--space-s) var(--space-m);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  background: none;
   border: 1px solid var(--accent);
   border-radius: 4px;
   color: var(--accent);
-  font-weight: 600;
-  text-decoration: none;
+  cursor: pointer;
 }
 
 .knop:hover {
-  background-color: var(--accent);
   color: var(--bg);
+  background-color: var(--accent);
 }
 
 .knop-gevaar {
-  border-color: var(--error);
-  background-color: transparent;
   color: var(--error);
+  border-color: var(--error);
 }
 
 .knop-gevaar:hover {
-  background-color: var(--error);
   color: var(--bg);
+  background-color: var(--error);
+}
+
+.knop-gevaar:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 480px) {
+  header,
+  main,
+  footer {
+    padding-inline: var(--space-l);
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 var(--space-l);
+  }
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  article {
+    padding: var(--space-l);
+  }
+
+  .over-mij {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: var(--space-l);
+    align-items: start;
+  }
+
+  .avatar {
+    margin-block-end: 0;
+  }
+
+  .projecten-lijst {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    column-gap: var(--space-m);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --max-width: 128rem;
+  }
+
+  body {
+    font-size: 1.0625rem;
+  }
+
+  h1 {
+    font-size: 3.5rem;
+  }
 }

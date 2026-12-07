@@ -12,11 +12,11 @@ function Veld({ naam, label, type = 'text', waarde, fout, onChange, maxLength, m
   }
 
   return (
-    <>
+    <div className="veld">
       <label htmlFor={naam}>{label}</label>
       {meerdereRegels ? <textarea rows="6" {...invoer} /> : <input type={type} {...invoer} />}
-      {fout && <p id={foutId} className="veld-fout">{fout}</p>}
-    </>
+      {fout && <p id={foutId} className="fout">{fout}</p>}
+    </div>
   )
 }
 

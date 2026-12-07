@@ -9,7 +9,7 @@ function Layout() {
   async function uitloggen() {
     await logout()
     setGebruiker(null)
-    navigate('/projecten')
+    navigate('/')
   }
 
   return (
@@ -19,13 +19,12 @@ function Layout() {
         <p className="site-naam"><Link to="/">Rames Saljuqi</Link></p>
         <nav aria-label="Hoofdmenu">
           <ul>
+            <li><NavLink to="/" end>Over mij</NavLink></li>
             <li><NavLink to="/projecten">Projecten</NavLink></li>
             <li><NavLink to="/blog">Blog</NavLink></li>
+            <li><NavLink to="/contact">Contact</NavLink></li>
             {!laden && !gebruiker && (
-              <>
-                <li><NavLink to="/inloggen">Inloggen</NavLink></li>
-                <li><NavLink to="/registreren">Registreren</NavLink></li>
-              </>
+              <li><NavLink to="/inloggen">Inloggen</NavLink></li>
             )}
             {!laden && gebruiker && (
               <li><button type="button" className="link-knop" onClick={uitloggen}>Uitloggen</button></li>
@@ -40,7 +39,7 @@ function Layout() {
         <Outlet />
       </main>
       <footer>
-        <p>© 2026 Rames Saljuqi · Gehost op Azure</p>
+        <p>&copy; 2026 Rames Saljuqi | gemaakt met React &amp; ASP.NET Core · gehost op Azure</p>
       </footer>
     </>
   )

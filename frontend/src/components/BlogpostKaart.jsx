@@ -6,12 +6,16 @@ function BlogpostKaart({ blogpost }) {
     : blogpost.inhoud
 
   return (
-    <article className="kaart">
-      <h2>
+    <article>
+      <h3>
         <Link to={`/blog/${blogpost.id}`}>{blogpost.titel}</Link>
-      </h2>
-      <p className="meta">{new Date(blogpost.publicatiedatum).toLocaleDateString('nl-NL')}</p>
-      <p>{samenvatting}</p>
+      </h3>
+      <p className="meta">
+        <time dateTime={blogpost.publicatiedatum.slice(0, 10)}>
+          {new Date(blogpost.publicatiedatum).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}
+        </time>
+      </p>
+      <p className="blog-tekst">{samenvatting}</p>
     </article>
   )
 }

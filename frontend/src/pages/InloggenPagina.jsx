@@ -38,13 +38,17 @@ function InloggenPagina() {
     <>
       <h1>Inloggen</h1>
       <form className="formulier" onSubmit={verstuur}>
-        <label htmlFor="email">E-mailadres</label>
-        <input id="email" type="email" autoComplete="email" required
-          value={email} onChange={(event) => setEmail(event.target.value)} />
+        <div className="veld">
+          <label htmlFor="email">E-mailadres</label>
+          <input id="email" type="email" autoComplete="email" required
+            value={email} onChange={(event) => setEmail(event.target.value)} />
+        </div>
 
-        <label htmlFor="password">Wachtwoord</label>
-        <input id="password" type="password" autoComplete="current-password" required
-          value={password} onChange={(event) => setPassword(event.target.value)} />
+        <div className="veld">
+          <label htmlFor="password">Wachtwoord</label>
+          <input id="password" type="password" autoComplete="current-password" required
+            value={password} onChange={(event) => setPassword(event.target.value)} />
+        </div>
 
         <FoutenLijst fouten={fouten} />
 
